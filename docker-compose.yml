@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: laba6-ip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: laba6_ip
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - laba6_ip_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d laba6_ip" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  laba6_ip_postgres_data:
